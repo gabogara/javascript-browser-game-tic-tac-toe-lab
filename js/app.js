@@ -19,6 +19,30 @@ function init() {
   tie = false;
   render();
 }
+
+function render() {
+  updateBoard();
+  updateMessage();
+}
+
+function updateBoard() {
+  board.forEach((value, index) => {
+    squareEls[index].textContent = value;
+  });
+}
+
+function updateMessage() {
+  if (winner === true) {
+    messageEl.textContent = `Player ${turn} wins!`;
+    return;
+  }
+  if (tie === true) {
+    messageEl.textContent = "It's a tie!";
+    return;
+  }
+  messageEl.textContent = `Player ${turn}'s turn`;
+}
+
 init();
 
 function render() {}
