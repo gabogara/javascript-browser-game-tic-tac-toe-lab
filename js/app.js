@@ -19,6 +19,7 @@ let tie;
 /*------------------------ Cached Element References ------------------------*/
 const squareEls = document.querySelectorAll(".sqr");
 const messageEl = document.getElementById("message");
+const resetBtnEl = document.getElementById("reset");
 /*-------------------------------- Functions --------------------------------*/
 function init() {
   console.log("[init] starting new game");
@@ -30,6 +31,7 @@ function init() {
 }
 
 function render() {
+  console.log("[render] winner:", winner, "tie:", tie, "turn:", turn);
   updateBoard();
   updateMessage();
 }
@@ -120,5 +122,11 @@ squareEls.forEach((sq) => {
     handleClick(event);
   });
 });
+if (resetBtnEl) {
+  resetBtnEl.addEventListener("click", () => {
+    console.log("[reset] clicked");
+    init();
+  });
+}
 /*--------------------------------- Start -----------------------------------*/
 init();
