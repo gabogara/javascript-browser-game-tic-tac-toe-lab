@@ -57,22 +57,44 @@ const placePiece = (index) => {
   console.log("[placePiece] placed", turn, "at", index, "board:", board);
 };
 
+const checkForWinner = () => {
+  for (let i = 0; i < winningCombos.length; i++) {
+    const a = winningCombos[i][0];
+    const b = winningCombos[i][1];
+    const c = winningCombos[i][2];
+
+    console.log(
+      "[winner?] probando combo",
+      winningCombos[i],
+      "=>",
+      board[a],
+      board[b],
+      board[c]
+    );
+
+    if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
+      winner = true;
+      console.log(
+        "[winner!] ganó el jugador",
+        board[a],
+        "con el combo",
+        winningCombos[i]
+      );
+      return;
+    }
+  }
+};
+
 const handleClick = (event) => {
   const squareIndex = Number(event.target.id);
-  console.log("[click] index:", squareIndex, "pre:", board[squareIndex]);
-
-  if (board[squareIndex] === "X" || board[squareIndex] === "O") {
-    console.log("[guard] square already taken");
-    return;
-  }
-  if (winner === true) {
-    console.log("[guard] game already won");
-    return;
-  }
+  if (board[squareIndex] === "X" || board[squareIndex] === "O") return;
+  if (winner === true) return;
 
   placePiece(squareIndex);
+  checkForWinner();
   render();
 };
+
 /*----------------------------- Event Listeners -----------------------------*/
 squareEls.forEach((sq) => {
   sq.addEventListener("click", (event) => {
