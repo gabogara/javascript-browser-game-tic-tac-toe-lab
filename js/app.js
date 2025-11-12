@@ -22,7 +22,6 @@ const messageEl = document.getElementById("message");
 const resetBtnEl = document.getElementById("reset");
 /*-------------------------------- Functions --------------------------------*/
 function init() {
-  console.log("[init] starting new game");
   board = ["", "", "", "", "", "", "", "", ""];
   turn = "X";
   winner = false;
@@ -31,7 +30,6 @@ function init() {
 }
 
 function render() {
-  console.log("[render] winner:", winner, "tie:", tie, "turn:", turn);
   updateBoard();
   updateMessage();
 }
@@ -56,7 +54,6 @@ function updateMessage() {
 
 const placePiece = (index) => {
   board[index] = turn;
-  console.log("[placePiece] placed", turn, "at", index, "board:", board);
 };
 
 const checkForWinner = () => {
@@ -65,23 +62,8 @@ const checkForWinner = () => {
     const b = winningCombos[i][1];
     const c = winningCombos[i][2];
 
-    console.log(
-      "[winner?] testing combo",
-      winningCombos[i],
-      "=>",
-      board[a],
-      board[b],
-      board[c]
-    );
-
     if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
       winner = true;
-      console.log(
-        "[winner!] Win the player",
-        board[a],
-        "with combo",
-        winningCombos[i]
-      );
       return;
     }
   }
@@ -90,10 +72,8 @@ const checkForWinner = () => {
 const checkForTie = () => {
   if (winner === true) return;
   const hasEmpty = board.includes("");
-  console.log("[tie?] hasEmpty:", hasEmpty);
   if (!hasEmpty) {
     tie = true;
-    console.log("[tie] no moves left");
   }
 };
 
@@ -101,7 +81,6 @@ const switchPlayerTurn = () => {
   if (winner === true) return;
   const prev = turn;
   turn = turn === "X" ? "O" : "X";
-  console.log("[turn]", prev, "→", turn);
 };
 
 const handleClick = (event) => {
@@ -124,7 +103,6 @@ squareEls.forEach((sq) => {
 });
 if (resetBtnEl) {
   resetBtnEl.addEventListener("click", () => {
-    console.log("[reset] clicked");
     init();
   });
 }
