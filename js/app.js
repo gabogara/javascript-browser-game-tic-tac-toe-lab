@@ -52,9 +52,26 @@ function updateMessage() {
   messageEl.textContent = `Player ${turn}'s turn`;
 }
 
+const placePiece = (index) => {
+  board[index] = turn;
+  console.log("[placePiece] placed", turn, "at", index, "board:", board);
+};
+
 const handleClick = (event) => {
   const squareIndex = Number(event.target.id);
-  console.log("[click] index:", squareIndex, "value:", board[squareIndex]);
+  console.log("[click] index:", squareIndex, "pre:", board[squareIndex]);
+
+  if (board[squareIndex] === "X" || board[squareIndex] === "O") {
+    console.log("[guard] square already taken");
+    return;
+  }
+  if (winner === true) {
+    console.log("[guard] game already won");
+    return;
+  }
+
+  placePiece(squareIndex);
+  render();
 };
 /*----------------------------- Event Listeners -----------------------------*/
 squareEls.forEach((sq) => {
