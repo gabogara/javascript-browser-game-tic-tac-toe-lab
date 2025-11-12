@@ -1,20 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Jersey+25&display=swap");
+
+html,
 body {
-  background-color: gainsboro;
-  /* Use a system font, if none are available use an available sans-sarif */
-  font-family: system-ui, sans-serif;
+  height: 100%;
+}
+
+body {
   margin: 0;
+  font-family: "Jersey 25", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background-image: url("https://i.postimg.cc/hjvjXLk7/ibf-Fd-G7-Imgur.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+#message {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+h1,
+#message {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 6px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
 }
 
 .board {
   display: flex;
   flex-wrap: wrap;
-  width: 325px;
+  width: 318px;
+  gap: 6px;
+  padding: 8px;
+  position: relative;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0 20px,
+      rgba(255, 255, 255, 0.02) 20px 40px
+    ),
+    rgba(34, 139, 34, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.board.over {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.board::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.board::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .sqr {
-  width: 30%;
-  aspect-ratio: 1/1;
-  border: 3px solid black;
-  font-size: 64px;
-  text-align: center;
+  flex: 0 0 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  font-size: 48px;
+  font-weight: 700;
+  color: #222;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.sqr:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.board.over .sqr {
+  pointer-events: none;
+  filter: saturate(0.9);
+}
+.board.over .sqr:hover {
+  background: #fff;
+  box-shadow: none;
+  cursor: default;
+}
+
+.won {
+  background: linear-gradient(145deg, #2ecc71, #27ae60);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7) inset,
+    0 6px 20px rgba(39, 174, 96, 0.6);
+  color: #0b3d1d;
+  transform: scale(1.03);
+}
+
+#reset {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#reset:hover {
+  border-color: #fff;
 }

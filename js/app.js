@@ -20,18 +20,26 @@ let tie;
 const squareEls = document.querySelectorAll(".sqr");
 const messageEl = document.getElementById("message");
 const resetBtnEl = document.getElementById("reset");
+const boardEl = document.querySelector(".board");
 /*-------------------------------- Functions --------------------------------*/
 function init() {
   board = ["", "", "", "", "", "", "", "", ""];
   turn = "X";
   winner = false;
   tie = false;
+  squareEls.forEach((element) => {
+    if (element.classList.contains("won")) {
+      element.classList.remove("won");
+    }
+  });
   render();
 }
 
 function render() {
   updateBoard();
   updateMessage();
+  if (winner || tie) boardEl.classList.add("over");
+  else boardEl.classList.remove("over");
 }
 
 function updateBoard() {
@@ -64,6 +72,9 @@ const checkForWinner = () => {
 
     if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
       winner = true;
+      squareEls[a].classList.add("won");
+      squareEls[b].classList.add("won");
+      squareEls[c].classList.add("won");
       return;
     }
   }
@@ -79,14 +90,13 @@ const checkForTie = () => {
 
 const switchPlayerTurn = () => {
   if (winner === true) return;
-  const prev = turn;
   turn = turn === "X" ? "O" : "X";
 };
 
 const handleClick = (event) => {
+  if (winner === true || tie === true) return;
   const squareIndex = Number(event.target.id);
   if (board[squareIndex] === "X" || board[squareIndex] === "O") return;
-  if (winner === true) return;
 
   placePiece(squareIndex);
   checkForWinner();
