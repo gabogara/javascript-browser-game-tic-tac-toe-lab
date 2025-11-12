@@ -9,6 +9,7 @@ const winningCombos = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+
 /*---------------------------- Variables (state) ----------------------------*/
 let board;
 let turn;
@@ -16,12 +17,11 @@ let winner;
 let tie;
 
 /*------------------------ Cached Element References ------------------------*/
-const squareEls = document.querySelectorAll(".square");
-const messageEl = document.querySelector(".message");
-
+const squareEls = document.querySelectorAll(".sqr");
+const messageEl = document.getElementById("message");
 /*-------------------------------- Functions --------------------------------*/
 function init() {
-  console.log("The play has started");
+  console.log("[init] starting new game");
   board = ["", "", "", "", "", "", "", "", ""];
   turn = "X";
   winner = false;
@@ -52,7 +52,15 @@ function updateMessage() {
   messageEl.textContent = `Player ${turn}'s turn`;
 }
 
-init();
-
-function render() {}
+const handleClick = (event) => {
+  const squareIndex = Number(event.target.id);
+  console.log("[click] index:", squareIndex, "value:", board[squareIndex]);
+};
 /*----------------------------- Event Listeners -----------------------------*/
+squareEls.forEach((sq) => {
+  sq.addEventListener("click", (event) => {
+    handleClick(event);
+  });
+});
+/*--------------------------------- Start -----------------------------------*/
+init();
