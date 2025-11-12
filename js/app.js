@@ -64,7 +64,7 @@ const checkForWinner = () => {
     const c = winningCombos[i][2];
 
     console.log(
-      "[winner?] probando combo",
+      "[winner?] testing combo",
       winningCombos[i],
       "=>",
       board[a],
@@ -75,13 +75,23 @@ const checkForWinner = () => {
     if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
       winner = true;
       console.log(
-        "[winner!] ganó el jugador",
+        "[winner!] Win the player",
         board[a],
-        "con el combo",
+        "with combo",
         winningCombos[i]
       );
       return;
     }
+  }
+};
+
+const checkForTie = () => {
+  if (winner === true) return;
+  const hasEmpty = board.includes("");
+  console.log("[tie?] hasEmpty:", hasEmpty);
+  if (!hasEmpty) {
+    tie = true;
+    console.log("[tie] no moves left");
   }
 };
 
@@ -92,6 +102,7 @@ const handleClick = (event) => {
 
   placePiece(squareIndex);
   checkForWinner();
+  checkForTie();
   render();
 };
 
