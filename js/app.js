@@ -9,7 +9,6 @@ const winningCombos = [
   [0, 4, 8],
   [2, 4, 6],
 ];
-
 /*---------------------------- Variables (state) ----------------------------*/
 let board;
 let turn;
@@ -27,11 +26,13 @@ function init() {
   turn = "X";
   winner = false;
   tie = false;
-  squareEls.forEach((element) => {
-    if (element.classList.contains("won")) {
-      element.classList.remove("won");
-    }
+
+  squareEls.forEach((el) => {
+    el.classList.remove("won");
+    el.textContent = "";
   });
+
+  messageEl.classList.remove("win");
   render();
 }
 
@@ -51,12 +52,14 @@ function updateBoard() {
 function updateMessage() {
   if (winner === true) {
     messageEl.textContent = `Player ${turn} wins!`;
+    messageEl.classList.add("win");
     return;
   }
   if (tie === true) {
     messageEl.textContent = "It's a tie!";
     return;
   }
+  messageEl.classList.remove("win");
   messageEl.textContent = `Player ${turn}'s turn`;
 }
 
@@ -95,6 +98,7 @@ const switchPlayerTurn = () => {
 
 const handleClick = (event) => {
   if (winner === true || tie === true) return;
+  const target = event.currentTarget;
   const squareIndex = Number(event.target.id);
   if (board[squareIndex] === "X" || board[squareIndex] === "O") return;
 
@@ -104,7 +108,6 @@ const handleClick = (event) => {
   switchPlayerTurn();
   render();
 };
-
 /*----------------------------- Event Listeners -----------------------------*/
 squareEls.forEach((sq) => {
   sq.addEventListener("click", (event) => {

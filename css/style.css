@@ -142,3 +142,13 @@ h1,
 #reset:hover {
   border-color: #fff;
 }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+#message.win {
+  font-size: 32px;
+  animation: pulse 1s ease-in-out infinite;
+}
