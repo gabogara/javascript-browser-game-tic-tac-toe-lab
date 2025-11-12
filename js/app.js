@@ -95,6 +95,13 @@ const checkForTie = () => {
   }
 };
 
+const switchPlayerTurn = () => {
+  if (winner === true) return;
+  const prev = turn;
+  turn = turn === "X" ? "O" : "X";
+  console.log("[turn]", prev, "→", turn);
+};
+
 const handleClick = (event) => {
   const squareIndex = Number(event.target.id);
   if (board[squareIndex] === "X" || board[squareIndex] === "O") return;
@@ -103,6 +110,7 @@ const handleClick = (event) => {
   placePiece(squareIndex);
   checkForWinner();
   checkForTie();
+  switchPlayerTurn();
   render();
 };
 
